@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "words": {
+    "expected": 5375,
+    "have": 5375,
+    "mb": 32.1
+  },
+  "sentences": {
+    "expected": 10601,
+    "have": 10601,
+    "mb": 234.6
+  },
+  "loudness": {
+    "sampled": 100,
+    "min": -17.69,
+    "max": -15.45
+  },
+  "errors": []
+}

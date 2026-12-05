@@ -1,0 +1,4 @@
+Synthesizing 15976 clips (5375 words, 10601 sentences/phrases) with concurrency=6...
+Finished synthesis: 15976 succeeded, 0 failed (logged to out/failed.json).
+Wrote out/zh-audio-manifest.json (5400 words -> 5375 unique word files, base=5334 + split=41) and out/zh-audio-clips.json (10601 clips).
+EXIT:0
