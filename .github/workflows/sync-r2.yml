@@ -1,0 +1,69 @@
+# Keeps the Cloudflare R2 bucket "moxie-audio" (https://audio.moxieword.cn) a copy of this repository, so the
+# app fetches clips from R2 first and from GitHub only when R2 does not answer.
+#
+# On every push to main, and when run by hand: rclone compares each file's MD5 with the copy in R2 and
+# uploads only new or changed files; files removed here are removed there too. ko/melotts-kr (the old
+# Korean voice, no longer played) is not copied.
+#
+# Secrets: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY (a token that can read and write objects
+# in the bucket moxie-audio only).
+name: Sync to R2
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: sync-r2
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Install rclone
+        run: |
+          curl -fsSL -o /tmp/rclone.zip https://downloads.rclone.org/rclone-current-linux-amd64.zip
+          unzip -q -j /tmp/rclone.zip '*/rclone' -d /tmp/rclone-bin
+          sudo install -m 0755 /tmp/rclone-bin/rclone /usr/local/bin/rclone
+          rclone version | head -1
+
+      - name: Sync
+        env:
+          RCLONE_CONFIG_R2_TYPE: s3
+          RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+          RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          RCLONE_CONFIG_R2_ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+          RCLONE_CONFIG_R2_REGION: auto
+          RCLONE_CONFIG_R2_NO_CHECK_BUCKET: "true"
+        run: |
+          set -euo pipefail
+          cat > /tmp/r2-filter.txt <<'FILTER'
+          - .git/**
+          - .github/**
+          - ko/melotts-kr/**
+          + **
+          FILTER
+          # --max-delete: a run that would remove more than this from R2 stops instead (a broken checkout
+          # must not empty the bucket).
+          rclone sync . r2:moxie-audio \
+            --filter-from /tmp/r2-filter.txt \
+            --checksum \
+            --transfers 64 --checkers 64 \
+            --max-delete 2000 \
+            --header-upload "Cache-Control: public, max-age=86400" \
+            --stats 60s --stats-one-line --stats-log-level NOTICE \
+            --retries 5 --low-level-retries 20
+          echo "In R2 now:"
+          rclone size r2:moxie-audio
