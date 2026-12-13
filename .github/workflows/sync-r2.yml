@@ -1,9 +1,13 @@
 # Keeps the Cloudflare R2 bucket "moxie-audio" (https://audio.moxieword.cn) a copy of this repository, so the
 # app fetches clips from R2 first and from GitHub only when R2 does not answer.
 #
+# Only the current voices go to R2: English Sonia (英音), English Ava HD (美音) and Korean SunHi HD, with the
+# lists the app reads (en/en-audio.json, patches.json). French, Chinese, Japanese and the old MeloTTS Korean
+# stay on GitHub only, and the app keeps fetching them from there. Anything else already in the bucket is
+# left alone (sync never touches paths outside these folders).
+#
 # On every push to main, and when run by hand: rclone compares each file's MD5 with the copy in R2 and
-# uploads only new or changed files; files removed here are removed there too. ko/melotts-kr (the old
-# Korean voice, no longer played) is not copied.
+# uploads only new or changed files; a file removed from these folders here is removed there too.
 #
 # Secrets: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY (a token that can read and write objects
 # in the bucket moxie-audio only).
@@ -50,10 +54,12 @@ jobs:
         run: |
           set -euo pipefail
           cat > /tmp/r2-filter.txt <<'FILTER'
-          - .git/**
-          - .github/**
-          - ko/melotts-kr/**
-          + **
+          + en/en-GB-SoniaNeural/**
+          + en/en-US-AvaHD/**
+          + en/en-audio.json
+          + ko/sunhi-hd/**
+          + patches.json
+          - **
           FILTER
           # --max-delete: a run that would remove more than this from R2 stops instead (a broken checkout
           # must not empty the bucket).
