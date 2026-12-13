@@ -67,3 +67,22 @@ jobs:
             --retries 5 --low-level-retries 20
           echo "In R2 now:"
           rclone size r2:moxie-audio
+
+      - name: Check the public address
+        # A few clips through https://audio.moxieword.cn must be byte for byte the ones here (the app asks this
+        # address first). Fails while the domain's certificate is not ready yet.
+        run: |
+          set -euo pipefail
+          fail=0
+          for f in patches.json \
+                   "$(ls en/en-GB-SoniaNeural/clips | head -1 | sed 's|^|en/en-GB-SoniaNeural/clips/|')" \
+                   "$(ls en/en-US-AvaHD/clips | tail -1 | sed 's|^|en/en-US-AvaHD/clips/|')" \
+                   "$(ls ko/sunhi-hd/sentences | head -1 | sed 's|^|ko/sunhi-hd/sentences/|')"; do
+            code=$(curl -sS -o /tmp/got -w '%{http_code}' "https://audio.moxieword.cn/$f" || echo 000)
+            if [ "$code" = 200 ] && cmp -s /tmp/got "$f"; then
+              echo "ok   $f"
+            else
+              echo "FAIL $f (HTTP $code)"; fail=1
+            fi
+          done
+          exit $fail
