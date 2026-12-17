@@ -1,9 +1,10 @@
 # Keeps the Cloudflare R2 bucket "moxie-audio" (https://audio.moxieword.cn) a copy of this repository, so the
 # app fetches clips from R2 first and from GitHub only when R2 does not answer.
 #
-# Only the current voices go to R2: English Sonia (英音), English Ava HD (美音) and Korean SunHi HD, with the
-# lists the app reads (en/en-audio.json, patches.json). French, Chinese, Japanese and the old MeloTTS Korean
-# stay on GitHub only, and the app keeps fetching them from there. Anything else already in the bucket is
+# Only the current voices go to R2: English Sonia (英音), English Ava HD (美音), Korean SunHi HD, and the Ava HD
+# (en-US-Ava:DragonHDLatestNeural) recordings of French, Spanish and Japanese (fr/ava-hd, es/ava-hd, ja/ava-hd),
+# with the lists the app reads (en/en-audio.json, patches.json). Chinese, the Edge TTS French (Denise) and
+# Japanese (Nanami) clips older app versions read, and the old MeloTTS Korean stay on GitHub only. Anything else already in the bucket is
 # left alone (sync never touches paths outside these folders).
 #
 # On every push to main, and when run by hand: rclone compares each file's MD5 with the copy in R2 and
@@ -58,6 +59,9 @@ jobs:
           + en/en-US-AvaHD/**
           + en/en-audio.json
           + ko/sunhi-hd/**
+          + fr/ava-hd/**
+          + es/ava-hd/**
+          + ja/ava-hd/**
           + patches.json
           - **
           FILTER
@@ -83,7 +87,10 @@ jobs:
           for f in patches.json \
                    "$(ls en/en-GB-SoniaNeural/clips | head -1 | sed 's|^|en/en-GB-SoniaNeural/clips/|')" \
                    "$(ls en/en-US-AvaHD/clips | tail -1 | sed 's|^|en/en-US-AvaHD/clips/|')" \
-                   "$(ls ko/sunhi-hd/sentences | head -1 | sed 's|^|ko/sunhi-hd/sentences/|')"; do
+                   "$(ls ko/sunhi-hd/sentences | head -1 | sed 's|^|ko/sunhi-hd/sentences/|')" \
+                   "$(ls fr/ava-hd/sentences | head -1 | sed 's|^|fr/ava-hd/sentences/|')" \
+                   "$(ls es/ava-hd/clips | tail -1 | sed 's|^|es/ava-hd/clips/|')" \
+                   "$(ls ja/ava-hd/words | head -1 | sed 's|^|ja/ava-hd/words/|')"; do
             code=$(curl -sS -o /tmp/got -w '%{http_code}' "https://audio.moxieword.cn/$f" || echo 000)
             if [ "$code" = 200 ] && cmp -s /tmp/got "$f"; then
               echo "ok   $f"
