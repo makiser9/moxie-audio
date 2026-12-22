@@ -11,3 +11,4 @@ Public static example-sentence audio assets for **Moxie (默写)**, downloaded o
   - `es/ava-hd/clips/`: 99,913 headwords, example sentences, phrases and conjugated forms (`.m4a`, `<sha1(NFC text)[:16]>`).
   - `ja/ava-hd/sentences/`: 8,271 example sentences (`.mp3`, same names as `ja/ja-JP-NanamiNeural/sentences/`); `ja/ava-hd/words/`: 8,271 headwords (copy of the app's bundled `audio/ja/ja-JP-NanamiNeural/words/`; `jlpt-n1-1248` 秭 is read as し).
   The Edge TTS folders (`fr/fr-FR-DeniseNeural`, `ja/ja-JP-NanamiNeural`) stay for older app versions.
+- `day/`: the home pages of special days (Christmas). `days-1.json` lists the days; `christmas-1/` holds the wallpapers, the maps of what is near in them, the greetings' letters and their recordings. The app fetches a day's files from two weeks before it. A file here is never replaced, since copies are kept on the way: a new version goes into a new folder. Made with `tools/day-scenes/` in the app's repository.

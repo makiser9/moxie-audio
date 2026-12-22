@@ -1,0 +1,361 @@
+{
+ "version": 1,
+ "days": [
+  {
+   "id": "christmas",
+   "date": "12-25",
+   "folder": "christmas-1",
+   "names": {
+    "zh": "圣诞节",
+    "zh-Hant": "聖誕節",
+    "en": "Christmas",
+    "ja": "クリスマス",
+    "ko": "크리스마스",
+    "ru": "Рождество"
+   },
+   "scenes": [
+    {
+     "id": "house",
+     "art": {
+      "picture": {
+       "name": "house.jpg",
+       "bytes": 269639
+      },
+      "depth": {
+       "name": "house-depth.png",
+       "bytes": 217813
+      },
+      "width": 1188,
+      "height": 2576
+     },
+     "focus": 0.33,
+     "move": 15,
+     "places": {
+      "phone": {
+       "x": 0.5,
+       "y": 0.5,
+       "top": 0,
+       "width": 350
+      },
+      "pad": {
+       "x": 0.5,
+       "y": 0.5,
+       "top": 0.01,
+       "width": 560
+      },
+      "land": {
+       "x": 0.5,
+       "y": 0.47,
+       "top": 0,
+       "width": 460
+      }
+     },
+     "letters": {
+      "shade": "#9E7380",
+      "mid": "#FAEBEB",
+      "lit": "#FFFFFF",
+      "relief": 1.15,
+      "drop": 0.62,
+      "plane": 0.75
+     },
+     "ink": "#2E4A35",
+     "inkDark": "#A9C8AF",
+     "palette": {
+      "top": "#DFCEC7",
+      "mid": "#E3D5CC",
+      "bottom": "#DAD0CC"
+     },
+     "zones": {
+      "top": "light",
+      "hero": "light",
+      "bottom": "light"
+     }
+    },
+    {
+     "id": "stocking",
+     "art": {
+      "picture": {
+       "name": "stocking.jpg",
+       "bytes": 278121
+      },
+      "depth": {
+       "name": "stocking-depth.png",
+       "bytes": 201407
+      },
+      "width": 1188,
+      "height": 2576
+     },
+     "focus": 0.55,
+     "move": 15,
+     "places": {
+      "phone": {
+       "x": 0.5,
+       "y": 0.5,
+       "width": 340
+      },
+      "pad": {
+       "x": 0.5,
+       "y": 0.42,
+       "width": 560
+      },
+      "land": {
+       "x": 0.5,
+       "y": 0.3,
+       "width": 460
+      }
+     },
+     "letters": {
+      "shade": "#786966",
+      "mid": "#EBDED1",
+      "lit": "#FFFCF7",
+      "relief": 1,
+      "drop": 0.6,
+      "plane": 0.85
+     },
+     "ink": "#9E1F23",
+     "inkDark": "#DFAAA5",
+     "palette": {
+      "top": "#E2D0BF",
+      "mid": "#D0C4BA",
+      "bottom": "#C0BDB2"
+     },
+     "zones": {
+      "top": "light",
+      "hero": "dark",
+      "bottom": "dark"
+     }
+    },
+    {
+     "id": "biscuits",
+     "art": {
+      "picture": {
+       "name": "biscuits.jpg",
+       "bytes": 209938
+      },
+      "depth": {
+       "name": "biscuits-depth.png",
+       "bytes": 212290
+      },
+      "width": 1188,
+      "height": 2576
+     },
+     "focus": 0.5,
+     "move": 15,
+     "places": {
+      "phone": {
+       "x": 0.5,
+       "y": 0.4,
+       "top": 0,
+       "width": 350
+      },
+      "pad": {
+       "x": 0.5,
+       "y": 0.46,
+       "top": 0.01,
+       "width": 560
+      },
+      "land": {
+       "x": 0.5,
+       "y": 0.385,
+       "top": 0,
+       "width": 460
+      }
+     },
+     "letters": {
+      "shade": "#6B1A1A",
+      "mid": "#C73D3B",
+      "lit": "#F28075",
+      "relief": 1,
+      "drop": 0.26,
+      "plane": 0.75
+     },
+     "lettersDark": {
+      "shade": "#6D5F58",
+      "mid": "#F0E8DF",
+      "lit": "#FFFFFF",
+      "relief": 1,
+      "drop": 0.5,
+      "plane": 0.75
+     },
+     "ink": "#B23C38",
+     "inkDark": "#E2ABA5",
+     "palette": {
+      "top": "#FCFCFB",
+      "mid": "#EADFDB",
+      "bottom": "#E7E3E1"
+     },
+     "zones": {
+      "top": "light",
+      "hero": "light",
+      "bottom": "light"
+     }
+    },
+    {
+     "id": "sleigh",
+     "art": {
+      "picture": {
+       "name": "sleigh.jpg",
+       "bytes": 311693
+      },
+      "depth": {
+       "name": "sleigh-depth.png",
+       "bytes": 184055
+      },
+      "width": 1188,
+      "height": 2576
+     },
+     "focus": 0.4,
+     "move": 15,
+     "places": {
+      "phone": {
+       "x": 0.5,
+       "y": 0.5,
+       "top": 0.033,
+       "width": 372
+      },
+      "pad": {
+       "x": 0.5,
+       "y": 0.5,
+       "top": 0.02,
+       "width": 560
+      },
+      "land": {
+       "x": 0.5,
+       "y": 0.535,
+       "top": 0,
+       "width": 420
+      }
+     },
+     "letters": {
+      "shade": "#668091",
+      "mid": "#EDF5FA",
+      "lit": "#FFFFFF",
+      "relief": 1.2,
+      "drop": 0.55,
+      "plane": 0.7
+     },
+     "ink": "#8E1B22",
+     "inkDark": "#DCA9A8",
+     "palette": {
+      "top": "#EDEFEF",
+      "mid": "#CACDC9",
+      "bottom": "#E2DCD8"
+     },
+     "zones": {
+      "top": "light",
+      "hero": "dark",
+      "bottom": "light"
+     }
+    }
+   ],
+   "greetings": [
+    {
+     "lang": "ko",
+     "text": "메리 크리스마스",
+     "art": {
+      "name": "text-ko.png",
+      "bytes": 298386
+     },
+     "voice": {
+      "name": "voice-ko.m4a",
+      "bytes": 16339
+     }
+    },
+    {
+     "lang": "ja",
+     "text": "メリークリスマス",
+     "art": {
+      "name": "text-ja.png",
+      "bytes": 297417
+     },
+     "voice": {
+      "name": "voice-ja.m4a",
+      "bytes": 16194
+     }
+    },
+    {
+     "lang": "en",
+     "text": "Merry Christmas",
+     "art": {
+      "name": "text-en.png",
+      "bytes": 371541
+     },
+     "voice": {
+      "name": "voice-en.m4a",
+      "bytes": 10950
+     }
+    },
+    {
+     "lang": "fr",
+     "text": "Joyeux Noël",
+     "art": {
+      "name": "text-fr.png",
+      "bytes": 308796
+     },
+     "voice": {
+      "name": "voice-fr.m4a",
+      "bytes": 8562
+     }
+    },
+    {
+     "lang": "es",
+     "text": "Feliz Navidad",
+     "art": {
+      "name": "text-es.png",
+      "bytes": 331014
+     },
+     "voice": {
+      "name": "voice-es.m4a",
+      "bytes": 10752
+     }
+    },
+    {
+     "lang": "zh",
+     "text": "圣诞快乐",
+     "art": {
+      "name": "text-zh.png",
+      "bytes": 357417
+     },
+     "voice": {
+      "name": "voice-zh.m4a",
+      "bytes": 14241
+     }
+    },
+    {
+     "lang": "zh",
+     "locale": "zh-Hant",
+     "text": "聖誕快樂",
+     "art": {
+      "name": "text-zh-hant.png",
+      "bytes": 379079
+     },
+     "voice": {
+      "name": "voice-zh.m4a",
+      "bytes": 14241
+     }
+    },
+    {
+     "lang": "ru",
+     "names": {
+      "zh": "俄语",
+      "zh-Hant": "俄語",
+      "en": "Russian",
+      "ja": "ロシア語",
+      "ko": "러시아어",
+      "ru": "Русский"
+     },
+     "locale": "ru",
+     "text": "С Рождеством",
+     "art": {
+      "name": "text-ru.png",
+      "bytes": 234790
+     },
+     "voice": {
+      "name": "voice-ru.m4a",
+      "bytes": 12740
+     }
+    }
+   ]
+  }
+ ]
+}
