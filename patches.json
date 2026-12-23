@@ -1,5 +1,5 @@
 {
- "version": 5,
+ "version": 6,
  "voices": {
   "en-gb": {
    "clips": {
@@ -9848,6 +9848,7 @@
     "jlpt-n1-3325": "e5efca6a3862618f0c911fd81ec4f06847e49916",
     "jlpt-n1-3333": "e5efca6a3862618f0c911fd81ec4f06847e49916",
     "jlpt-n1-3346": "e5efca6a3862618f0c911fd81ec4f06847e49916",
+    "jlpt-n2-0006": "88c8ab18c88c8b9ed7079a7a3ad1b911efd27666",
     "jlpt-n2-0075": "e5efca6a3862618f0c911fd81ec4f06847e49916",
     "jlpt-n2-0103": "e5efca6a3862618f0c911fd81ec4f06847e49916",
     "jlpt-n2-0136": "e5efca6a3862618f0c911fd81ec4f06847e49916",
