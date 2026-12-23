@@ -3,8 +3,10 @@
 #
 # Only the current voices go to R2: English Sonia (英音), English Ava HD (美音), Korean SunHi HD, and the Ava HD
 # (en-US-Ava:DragonHDLatestNeural) recordings of French, Spanish and Japanese (fr/ava-hd, es/ava-hd, ja/ava-hd),
-# with the lists the app reads (en/en-audio.json, patches.json), and the home pages of special days (day/). Chinese, the Edge TTS French (Denise) and
-# Japanese (Nanami) clips older app versions read, and the old MeloTTS Korean stay on GitHub only. Anything else already in the bucket is
+# with the lists the app reads (en/en-audio.json, patches.json), the home pages of special days (day/), and what the app
+# itself carried until 1.0.3: the headwords of Korean (ko/sunhi-hd/words), Japanese (ja/ja-JP-NanamiNeural/words), Chinese
+# (zh/zh-CN-XiaoxiaoNeural/words) and French (fr/ava-hd/words), and the sounds of 入门发音 (sounds/). The Chinese sentences, the Edge TTS French (Denise) and
+# Japanese (Nanami) sentences older app versions read, and the old MeloTTS Korean stay on GitHub only. Anything else already in the bucket is
 # left alone (sync never touches paths outside these folders).
 #
 # On every push to main, and when run by hand: rclone compares each file's MD5 with the copy in R2 and
@@ -62,6 +64,9 @@ jobs:
           + fr/ava-hd/**
           + es/ava-hd/**
           + ja/ava-hd/**
+          + ja/ja-JP-NanamiNeural/words/**
+          + zh/zh-CN-XiaoxiaoNeural/words/**
+          + sounds/**
           + patches.json
           + day/**
           - **
@@ -93,7 +98,12 @@ jobs:
                    "$(ls ko/sunhi-hd/sentences | head -1 | sed 's|^|ko/sunhi-hd/sentences/|')" \
                    "$(ls fr/ava-hd/sentences | head -1 | sed 's|^|fr/ava-hd/sentences/|')" \
                    "$(ls es/ava-hd/clips | tail -1 | sed 's|^|es/ava-hd/clips/|')" \
-                   "$(ls ja/ava-hd/words | head -1 | sed 's|^|ja/ava-hd/words/|')"; do
+                   "$(ls ja/ava-hd/words | head -1 | sed 's|^|ja/ava-hd/words/|')" \
+                   "$(ls ko/sunhi-hd/words | tail -1 | sed 's|^|ko/sunhi-hd/words/|')" \
+                   "$(ls ja/ja-JP-NanamiNeural/words | tail -1 | sed 's|^|ja/ja-JP-NanamiNeural/words/|')" \
+                   "$(ls zh/zh-CN-XiaoxiaoNeural/words | tail -1 | sed 's|^|zh/zh-CN-XiaoxiaoNeural/words/|')" \
+                   "$(ls fr/ava-hd/words | tail -1 | sed 's|^|fr/ava-hd/words/|')" \
+                   "$(ls sounds | tail -1 | sed 's|^|sounds/|')"; do
             code=$(curl -sS -o /tmp/got -w '%{http_code}' "https://audio.moxieword.cn/$f" || echo 000)
             if [ "$code" = 200 ] && cmp -s /tmp/got "$f"; then
               echo "ok   $f"
