@@ -1,0 +1,69 @@
+{
+ "files": {
+  "en-en": {
+   "version": 1,
+   "packed": 2785518,
+   "bytes": 8333083
+  },
+  "en-zh": {
+   "version": 1,
+   "packed": 3991763,
+   "bytes": 10152663
+  },
+  "es-en": {
+   "version": 1,
+   "packed": 2134964,
+   "bytes": 7798909
+  },
+  "es-zh": {
+   "version": 1,
+   "packed": 2119869,
+   "bytes": 7409166
+  },
+  "fr-en": {
+   "version": 1,
+   "packed": 1912456,
+   "bytes": 6331644
+  },
+  "fr-zh": {
+   "version": 1,
+   "packed": 2021020,
+   "bytes": 6166169
+  },
+  "ja-en": {
+   "version": 1,
+   "packed": 6884889,
+   "bytes": 21840738
+  },
+  "ja-zh": {
+   "version": 1,
+   "packed": 6986471,
+   "bytes": 21670380
+  },
+  "ko-en": {
+   "version": 1,
+   "packed": 1019440,
+   "bytes": 2919134
+  },
+  "ko-ja": {
+   "version": 1,
+   "packed": 1289012,
+   "bytes": 4488835
+  },
+  "ko-ru": {
+   "version": 1,
+   "packed": 1449290,
+   "bytes": 5319749
+  },
+  "ko-zh": {
+   "version": 1,
+   "packed": 1030753,
+   "bytes": 2975492
+  },
+  "zh-en": {
+   "version": 1,
+   "packed": 4566291,
+   "bytes": 11493495
+  }
+ }
+}

@@ -3,7 +3,7 @@
 #
 # Only the current voices go to R2: English Sonia (英音), English Ava HD (美音), Korean SunHi HD, and the Ava HD
 # (en-US-Ava:DragonHDLatestNeural) recordings of French, Spanish and Japanese (fr/ava-hd, es/ava-hd, ja/ava-hd),
-# with the lists the app reads (en/en-audio.json, patches.json), the home pages of special days (day/), and what the app
+# with the lists the app reads (en/en-audio.json, patches.json), the home pages of special days (day/), the dictionaries (dict/), and what the app
 # itself carried until 1.0.3: the headwords of Korean (ko/sunhi-hd/words), Japanese (ja/ja-JP-NanamiNeural/words), Chinese
 # (zh/zh-CN-XiaoxiaoNeural/words) and French (fr/ava-hd/words), and the sounds of 入门发音 (sounds/). The Chinese sentences, the Edge TTS French (Denise) and
 # Japanese (Nanami) sentences older app versions read, and the old MeloTTS Korean stay on GitHub only. Anything else already in the bucket is
@@ -69,6 +69,7 @@ jobs:
           + sounds/**
           + patches.json
           + day/**
+          + dict/**
           - **
           FILTER
           # --max-delete: a run that would remove more than this from R2 stops instead (a broken checkout
@@ -92,6 +93,8 @@ jobs:
           fail=0
           for f in patches.json \
                    day/days-1.json \
+                   dict/list.json \
+                   "$(ls dict/*.gz | head -1)" \
                    day/christmas-1/house.jpg \
                    "$(ls en/en-GB-SoniaNeural/clips | head -1 | sed 's|^|en/en-GB-SoniaNeural/clips/|')" \
                    "$(ls en/en-US-AvaHD/clips | tail -1 | sed 's|^|en/en-US-AvaHD/clips/|')" \
