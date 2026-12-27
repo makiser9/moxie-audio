@@ -1,8 +1,9 @@
 {
- "version": 7,
+ "version": 8,
  "voices": {
   "en-gb": {
    "clips": {
+    "0a8847ebbafc276c": "40e9c8fb9632a0836ddb27380680b98735564af0",
     "fa5bd38090c7d421": "1f7f089340821a03edca70a6d28eb0214da278e2"
    },
    "dir": "en/en-GB-SoniaNeural/clips"
@@ -150,6 +151,7 @@
     "0a5228e66df38e2f": "1f7f089340821a03edca70a6d28eb0214da278e2",
     "0a66e107bb05fd28": "1f7f089340821a03edca70a6d28eb0214da278e2",
     "0a6ca81d300dbabb": "1f7f089340821a03edca70a6d28eb0214da278e2",
+    "0a8847ebbafc276c": "fd8bc05549248acf06d51c73b308d3b752f1cf88",
     "0a8de61b410a9473": "1f7f089340821a03edca70a6d28eb0214da278e2",
     "0ab51bdfc04ca330": "1f7f089340821a03edca70a6d28eb0214da278e2",
     "0ae2f41c62e8be2f": "1f7f089340821a03edca70a6d28eb0214da278e2",
