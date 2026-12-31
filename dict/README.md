@@ -2,6 +2,8 @@
 
 What the app **Moxie (默写)** looks words up in when its own word books do not have them, one file per study language and language of the meanings, fetched when first needed. `list.json` names the current version of each. Made with `tools/dictionary/` in the app's repository; a file here is never replaced, a changed one gets the next number.
 
+The folders `<languages>.<version>/` hold the same dictionaries cut into pieces of about 16 KB for the Android app, which fetches only the pieces a word needs; `pieces.json` names the current version of each. Made with `android/content-tool` in the app's repository (`dictionaries <this folder> <this folder>`), again whenever a dictionary changes.
+
 | Files | Made from | Licence |
 | --- | --- | --- |
 | `ko-*` | 한국어기초사전 (Basic Korean Dictionary), National Institute of Korean Language, https://krdict.korean.go.kr | CC BY-SA 2.0 KR |
